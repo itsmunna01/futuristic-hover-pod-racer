@@ -8,8 +8,9 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// https://vite.dev/config/
 export default defineConfig({
+  // Required because this project is hosted under /futuristic-hover-pod-racer/.
+  base: "/futuristic-hover-pod-racer/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
