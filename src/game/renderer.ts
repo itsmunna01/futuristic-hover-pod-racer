@@ -797,8 +797,10 @@ export class Renderer {
     this.podX = x;
     this.podY = y;
     this.podS = p.s;
-    const flick = pl.invuln > 0 && Math.sin(g.clock * 60) > 0 ? 0.45 : 1;
-    drawPod(ctx, x, y, p.s, PLAYER_PAL, pl.bank, 0.45 + g.cam.kick * 0.55, g.clock, flick);
+    // Keep the player pod fully opaque during its brief post-hit invulnerability.
+    // The previous frame-rate-dependent alpha toggle made the controlled pod
+    // visibly flash, especially on high-refresh displays.
+    drawPod(ctx, x, y, p.s, PLAYER_PAL, pl.bank, 0.45 + g.cam.kick * 0.55, g.clock, 1);
     ctx.globalCompositeOperation = 'source-over';
   }
 
