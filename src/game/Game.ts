@@ -1122,7 +1122,7 @@ export class Game {
 
     // Keep camera motion controlled; wall contact should not create a sustained shake.
     cam.trauma = Math.max(0, cam.trauma - dt * 1.8);
-    const tr = Math.max(cam.trauma, cam.kick * 0.12, p.wall ? 0.12 : 0);
+    const tr = Math.max(cam.trauma, p.wall ? 0.12 : 0);
     const amp = tr * tr * (this.renderer.H / 1080) * 20;
     const t = this.clock * 55;
     cam.shakeX = amp * (Math.sin(t * 1.31) * 0.6 + Math.sin(t * 2.93 + 1.3) * 0.4);
