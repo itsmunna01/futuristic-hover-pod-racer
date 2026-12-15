@@ -146,7 +146,7 @@ export function drawPod(
   for (let sx = -1; sx <= 1; sx += 2) {
     const ex = sx * 0.45 * k;
     const ey = -0.36 * k;
-    const fl = (0.35 + thrust * 0.85) * (0.85 + 0.15 * Math.sin(t * 47 + sx * 2.1));
+    const fl = (0.35 + thrust * 0.85) * (0.97 + 0.03 * Math.sin(t * 18 + sx * 2.1));
     ctx.fillStyle = pal.glow;
     ctx.globalAlpha = alpha * 0.6;
     ctx.beginPath();
