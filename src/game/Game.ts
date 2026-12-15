@@ -1120,10 +1120,10 @@ export class Game {
     cam.speed = p.speed;
     cam.bg += this.track.curveAt(p.z) * p.speed * wdt * 20 * (this.renderer.W / 1920);
 
-    // Trauma-based screen shake, with a floor while boosting or scraping a wall.
+    // Keep camera motion controlled; wall contact should not create a sustained shake.
     cam.trauma = Math.max(0, cam.trauma - dt * 1.8);
-    const tr = Math.max(cam.trauma, cam.kick * 0.2, p.wall ? 0.3 : 0);
-    const amp = tr * tr * (this.renderer.H / 1080) * 34;
+    const tr = Math.max(cam.trauma, cam.kick * 0.12, p.wall ? 0.12 : 0);
+    const amp = tr * tr * (this.renderer.H / 1080) * 20;
     const t = this.clock * 55;
     cam.shakeX = amp * (Math.sin(t * 1.31) * 0.6 + Math.sin(t * 2.93 + 1.3) * 0.4);
     cam.shakeY = amp * (Math.sin(t * 1.73 + 0.4) * 0.6 + Math.sin(t * 3.37 + 2.1) * 0.4);
